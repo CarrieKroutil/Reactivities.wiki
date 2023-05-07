@@ -2,12 +2,16 @@
 
 The contents of this repo comes from the lessons learned while completing an Udemy course.
 
-**Udemy Course:** [Complete guide to building an app with .Net Core and React](https://www.udemy.com/course/complete-guide-to-building-an-app-with-net-core-and-react).
+- **Udemy Course:** [Complete guide to building an app with .Net Core and React](https://www.udemy.com/course/complete-guide-to-building-an-app-with-net-core-and-react).
+
+- **GitHub Repo:** https://github.com/TryCatchLearn/Reactivities
 
 
 # Goal 
 
 See how VSCode can be setup to run both [.NET 7](https://dotnet.microsoft.com/en-us/) API and [React 18](https://react.dev/) app from [VSCode](https://code.visualstudio.com/) using:
+
+* [React Router](https://reactrouter.com/en/main/start/overview) - using version 6 that enables "client side routing".
 
 * [MobX](https://mobx.js.org/README.html) - Simple, scalable state management.
 
