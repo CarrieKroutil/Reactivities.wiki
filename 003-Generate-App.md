@@ -1,8 +1,12 @@
+# Using .NET CLI
+
 In terminal, create demo folder: `mkdir demo` → `cd demo`
 
 Add the following script to spin up new set of projects:
 
 - Prerequisite: .NET SDK has been installed to have access to the .NET CLI (via dotnet)
+
+## MacOS Script
 
 - For macOS - name file create-projects-osx.sh with the following contents:
 
@@ -46,6 +50,8 @@ echo -e "${green}Finished!${reset}"
 
 - On Mac, give permission to run script: `chmod +x create-projects-osx`
     - Run script to generate solution with projects: `./create-projects-osx.sh`
+
+## Windows Script
 
 - For Windows - name file create-projects-win.ps1 with the following contents: 
 
