@@ -10,7 +10,7 @@ Add the following script to spin up new set of projects:
 
 - For macOS - name file create-projects-osx.sh with the following contents:
 
-```
+``` zsh
 #!/usr/bin/env bash
 green="\033[1;32m"
 reset="\033[m"
@@ -55,7 +55,7 @@ echo -e "${green}Finished!${reset}"
 
 - For Windows - name file create-projects-win.ps1 with the following contents: 
 
-```
+``` ps1
 Write-Host "About to Create the directory" -ForegroundColor Green
 
 mkdir Reactivities
