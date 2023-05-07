@@ -1,4 +1,4 @@
-# VSCode Tips and Tricks
+# Tips and Tricks
 
 - Turn on ‘Auto Save’ under File main menu.
 
@@ -9,18 +9,18 @@
 - Under main menu: Code → Settings → Settings → search for “exclude” and under Files: Exclude
     - Click “Add Pattern” and save `**/bin` and `**/obj`.
 
-## Keyboard Shortcuts
+# Keyboard Shortcuts
 
 - Remember under main menu: Code → Settings → Keyboard Shortcuts
     - [command + p] = type file or folder name to go to, used for quick navigation
     - [control + `] = opens terminal
 
-### Command Pallet 
+## Command Pallet 
 
 - [shift + command + p] = opens command pallet. 
     - Then type: “Shell command: Install 'code' command in PATH”
 
-## Test dotnet CLI
+# Test dotnet CLI
 
 1. Type `dotnet new list` to see available templates from the CLI.
 2. Create new console app: `dotnet new console -o MyApp -f net7.0`
