@@ -30,7 +30,7 @@ Inform git of the user to perform tasks:
 
 **Postman:** Download and install Postman: https://www.postman.com/downloads/.
 
-## VSCode Extensions to Operate like IDE:
+# VSCode Extensions to Operate like IDE:
 
 - C# for Visual Studio Code (powered by OmniSharp) | Publisher: Microsoft
     - https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp
