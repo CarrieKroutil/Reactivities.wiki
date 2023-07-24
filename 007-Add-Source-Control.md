@@ -1,9 +1,10 @@
 # Check Git
 
 1. Open a new terminal in VSCode.
-2. Check current state in terminal: `git status`.
-3. If result is `fatal: not a git repository (or any of the parent directories): .git`
-    - Then perform the steps below.
+2. Check the current state in the terminal: `git status`.
+3. If the result is `fatal: not a git repository (or any of the parent directories): .git`
+    - Then, perform the "Setup & Configure Git" steps below.
+4. To show the associated remote repositories and their stored name, like `origin`: `git remote -v` 
 
 # Setup & Configure Git
 
@@ -13,7 +14,7 @@
 3. Inform git of the user to perform tasks:
     - `git config --global user.name "NameHere"`
     - `git config --global user.email "NameHere@gmail.com"`
-        - **Note:** Use `global` to set the username and e-mail for **every repository** on your computer. Omit if just wanting to set for current repo.
+        - **Note:** Use `global` to set the username and e-mail for **every repository** on your computer. Omit if just want to set it for the current repo.
 
 # Add Code to Local Repo
 
@@ -26,11 +27,11 @@
 
 # Create GitHub Repository
 
-1. Create new repository: https://github.com/new. 
-2. Run command in terminal to create a main branch: `git branch -M main`
+1. Create a new repository: https://github.com/new. 
+2. Run a command in the terminal to create a main branch: `git branch -M main`
 3. Add remote origin: `git remote add origin {https://github.com/url_to_new_repo_here}.git`
 4. Push local repo to GitHub repo just created: `git push -u origin main`
-    - Should prompt to open external URL to authenticate with GitHub on first time only.
+    - Should prompt to open external URL to authenticate with GitHub on the first time only.
 
 # Add File - Commit Flow Steps
 
@@ -40,5 +41,5 @@ Commit to repo:
 
 1. Stage changes: `git add .`
     - Check what is included now: `git status`
-2. Commit changes to local repository: `git commit -m "message here"`
+2. Commit changes to the local repository: `git commit -m "message here"`
 3. Push local repo changes to GitHub repo: `git push -u origin main`
