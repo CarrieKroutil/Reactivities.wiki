@@ -12,4 +12,6 @@ If you receive `npm ERR! code UNABLE_TO_GET_ISSUER_CERT_LOCALLY` error, try runn
 
 When finished, if successful, a new "client-app" folder with contents should exist in the root folder.
 
-Switch into the new folder and start the new app: `cd client-app` & `npm start` that will launch browser.
+## Launch UI
+
+Switch into the new folder and start the new app: `cd client-app` & `npm start` that will launch the browser at http://localhost:3000.
