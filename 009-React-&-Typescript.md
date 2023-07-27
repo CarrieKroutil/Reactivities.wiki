@@ -28,4 +28,38 @@ Looks like HTML with a few differences, and is effectively Javascript. Basically
 
 ## React Hooks
 
-Functions that allow the ability to hook into React state and lifecycle events of a component. Older versions of React used classes, but the concept has been replaced with hooks.
+Function components that allow the ability to hook into React state and lifecycle events of a component. Older versions of React used classes, but the concept has been replaced with hooks.
+
+- `useState()` hook tracks the state inside the component itself.
+- `useEffect()` hook allows the ability to hook into the lifecycle events inside a component, used when mounted, initialized, or unmounted. 
+    - This adds a side effect to function so that something happens when the component mounts
+- `useWhateverWeWant()` hook for example is custom to reuse state and hooks between components.
+
+``` jsx
+import React, { useState } from 'react';
+
+function Example() {
+// Declare a new state variable, which we'll call "count"
+const [count, setCount] = useState(0);
+
+useEffect(() => {
+// Update the document title using the broswer api
+document.title = `You clicked ${count} times.`;
+});
+
+return (
+  <div>
+    <p>You clicked {count} times.</p>
+    <button onClick{() => setCount(count + 1)}>
+    Click me
+    </button>
+  </div>
+}
+```
+
+# Typescript Concepts
+
+- Strong typing, helps catch silly mistakes ahead of time.
+- Object oriented
+- Better intellisense (use VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-typescript-next)
+- Access modifiers (removed when compiled into JS to just help at write time)
