@@ -63,3 +63,138 @@ return (
 - Object oriented
 - Better intellisense (use VS Marketplace Link: https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-typescript-next)
 - Access modifiers (removed when compiled into JS to just help at write time)
+
+Example code:
+
+``` typescript
+export interface Duck {
+    name: string;
+    numLegs: number;
+    makeSound: (sound: string) => void;
+}
+
+const duck1: Duck = {
+    name: 'huey',
+    numLegs: 2,
+    makeSound: (sound: any) => console.log(sound)
+}
+
+const duck2: Duck = {
+    name: 'dewey',
+    numLegs: 2,
+    makeSound: (sound: any) => console.log(sound)
+}
+
+duck1.makeSound('quack');
+
+export const ducks = [duck1, duck2]
+```
+
+## Using Typescript in React
+
+The recent version of React (version 17) has drastically improved in using Typescript.
+
+Example using the demo.ts code in the App.tsx file:
+
+``` tsx 
+import React from 'react';
+import logo from './logo.svg';
+import './App.css';
+import { ducks } from './demo';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        {ducks.map(duck => (
+          <div key={duck.name}>
+            <span>{duck.name}</span>
+            <button onClick={ () => duck.makeSound(duck.name + ' quack')}>Make sound</button>
+          </div>
+        ))}
+        <p>
+          Edit <code>src/App.tsx</code> and save to reload.
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
+    </div>
+  );
+}
+
+export default App;
+```
+
+To run, `cd client-app` and then `npm start` to see the changes.
+Open up the dev tool's console to see the quack messages logged.
+
+Another flavor of the above code, extracted into a component called DuckItem.tsx
+
+``` tsx
+import React from 'react';
+import { Duck } from './demo';
+
+interface Props {
+    duck: Duck;
+}
+
+export default function DuckItem({duck}: Props) {
+    return (
+        <div key={duck.name}>
+            <span>{duck.name}</span>
+            <button onClick={ () => duck.makeSound(duck.name + ' quack')}>Make sound</button>
+        </div>
+    )
+}
+```
+
+Then updating App.tsx to look like:
+
+``` tsx
+import React from 'react';
+import logo from './logo.svg';
+import './App.css';
+import { ducks } from './demo';
+import DuckItem from './DuckItem';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        {ducks.map(duck => (
+          <DuckItem duck={duck} key={duck.name} />
+        ))}
+        <p>
+          Edit <code>src/App.tsx</code> and save to reload.
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
+    </div>
+  );
+}
+
+export default App;
+```
+
+# React dev tools
+
+Install the React developer tools in your preferred browser, like Chrome. See https://react.dev/learn/react-developer-tools for more information.
+
+Once available, two new tabs will be present - Components and Profiler. Note the color of the icon displays if in dev or production mode.
+
+
