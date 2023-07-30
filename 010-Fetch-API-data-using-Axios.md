@@ -83,7 +83,7 @@ builder.Services.AddCors(ops => {
     });
 });
 ```
-CORS Middleware to add high in the stack, right before authentication middleware to handle the browser's pre-flight request to see if CORS is available:
+CORS Middleware to add high in the stack, right before authentication middleware to handle the browser's [pre-flight request](https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request) to see if CORS is available:
 
 ```c
 app.UseCors("CorsPolicy");
@@ -98,3 +98,9 @@ ASP.NET Core apps contain the application startup code in the Program.cs file. T
 - The app's request handling pipeline is defined as a series of [middleware components](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-7.0). Each component:
     - Chooses whether to pass the request to the next component in the pipeline.
     - Can perform work before and after the next component in the pipeline.
+
+To learn more about ASP.NET Core CORS and set up best practices, check out https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-7.0.
+
+# Axios Error Handling
+
+Check out https://github.com/axios/axios#handling-errors for details on error handling while using Axios.
