@@ -69,3 +69,32 @@ export default App;
 [Cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) (CORS) is a mechanism that allows restricted resources on a web page to be accessed from another domain outside the domain from which the first resource was served.
 
 CORS keeps your site safe, and a response header is needed to inform your client app that it is allowed to load data from your API's response object.
+
+## Setup
+
+Edit `\API\Program.cs` to provide CORS configuration by adding a CORS service and some middleware to apply the CORS header to the response going out from API.
+
+CORS Service to add in any location by other services:
+
+``` c
+builder.Services.AddCors(ops => {
+    ops.AddPolicy("CorsPolicy", policy => {
+        policy.AllowAnyMethod().AllowAnyHeader().WithOrigins("http://localhost:3000");
+    });
+});
+```
+CORS Middleware to add high in the stack, right before authentication middleware to handle the browser's pre-flight request to see if CORS is available:
+
+```c
+app.UseCors("CorsPolicy");
+```
+
+### ASP.NET Core Tips
+
+ASP.NET Core apps contain the application startup code in the Program.cs file. The Program.cs file is where:
+
+- Services required by the app are configured.
+    - ASP.NET Core includes [dependency injection (DI)](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-7.0) that makes configured services available throughout an app. Services are added to the DI container with [WebApplicationBuilder.Services](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.builder.webapplicationbuilder.services#microsoft-aspnetcore-builder-webapplicationbuilder-services), builder.Services in the preceding code. When the [WebApplicationBuilder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.builder.webapplicationbuilder) is instantiated, many [framework-provided services](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-7.0#framework-provided-services) are added.
+- The app's request handling pipeline is defined as a series of [middleware components](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-7.0). Each component:
+    - Chooses whether to pass the request to the next component in the pipeline.
+    - Can perform work before and after the next component in the pipeline.
