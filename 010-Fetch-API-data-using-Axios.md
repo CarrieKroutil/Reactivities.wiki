@@ -64,6 +64,10 @@ useEffect(() => {
 export default App;
 ```
 
+## Axios Error Handling
+
+Check out https://github.com/axios/axios#handling-errors for details on error handling while using Axios.
+
 # CORS Policy
 
 [Cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) (CORS) is a mechanism that allows restricted resources on a web page to be accessed from another domain outside the domain from which the first resource was served.
@@ -101,6 +105,9 @@ ASP.NET Core apps contain the application startup code in the Program.cs file. T
 
 To learn more about ASP.NET Core CORS and set up best practices, check out https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-7.0.
 
-# Axios Error Handling
+# Run App & API
 
-Check out https://github.com/axios/axios#handling-errors for details on error handling while using Axios.
+To see the React app talk to the API, make sure to do the following:
+
+- Open a terminal and `cd api` then `dotnet run` to start up the API.
+- Open a terminal and `cd client-app` then `npm start` to launch the app.
