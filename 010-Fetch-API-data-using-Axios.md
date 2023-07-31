@@ -68,7 +68,7 @@ export default App;
 
 [Cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) (CORS) is a mechanism that allows restricted resources on a web page to be accessed from another domain outside the domain from which the first resource was served.
 
-CORS keeps your site safe, and a response header is needed to inform your client app that it is allowed to load data from your API's response object.
+CORS keeps your site safe, and a response header is needed to inform your client app that it is allowed to load data from your API's response object. Learn more [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS).
 
 ## Setup
 
