@@ -68,6 +68,20 @@ export default App;
 
 Check out https://github.com/axios/axios#handling-errors for details on error handling while using Axios.
 
+## Fetch Alternative
+
+Just to be aware, you can also use the built-in fetch() method in JavaScript to make HTTP requests, and you can use the setState() method in React to update the state of your application when the response is received.
+
+By combining the Fetch API with React, you can build powerful and dynamic web applications that communicate with APIs and display real-time data to users, just with less features than Axios.
+
+Example:
+
+``` jsx
+  fetch("http://localhost:5000/api/activities").then(async response => {
+    console.log(response);
+   setActivities(await response.json());
+```
+
 # CORS Policy
 
 [Cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) (CORS) is a mechanism that allows restricted resources on a web page to be accessed from another domain outside the domain from which the first resource was served.
