@@ -102,6 +102,20 @@ Once inside code folder, open VSCode: `code .`
 Reactivities now contains:
 <img width="259" alt="image" src="https://user-images.githubusercontent.com/11277317/236694906-88d87674-36ef-4416-8100-d33e68b12d11.png">
 
+## Project Structure
+
+The application architecture used puts the Domain project at the core, where the API knows about to the Application, which can talk to the Domain or Persistence, that then can talk to the Domain. To visualize:
+
+``` mermaid
+flowchart LR
+    A(API) --> B(Application)
+    B --> C(Domain)
+    B --> D(Persistence)
+    D --> C
+```
+
+The key takeaway is that the Domain project is at the center of everything, and has no dependancies on anything else.
+
 ## Launch API
 
 To run: `cd api` → `dotnet run`.
