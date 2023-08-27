@@ -11,9 +11,12 @@
 
 # Keyboard Shortcuts
 
-- Remember under main menu: Code → Settings → Keyboard Shortcuts
-    - [command + p] = type file or folder name to go to, used for quick navigation
-    - [control + `] = opens terminal
+- Remember under main menu: Code → Settings → "Keyboard Shortcuts" or type [cmd + k + cmd + s].
+    
+Handy shortcuts to remember:
+- [command + p] = type file or folder name to go to, used for quick navigation
+- [control + `] = opens terminal
+- [shift + opt + down] = copy line down
 
 ## Command Pallet 
 
