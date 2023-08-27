@@ -91,4 +91,60 @@ axios.get<Activity[]>
 
 # Nav Bar
 
-...
+Using Semantic UI's [menu component](https://react.semantic-ui.com/collections/menu), create a new file `..\client-app\src\app\layout\NavBar.tsx` with contents:
+
+```jsx
+// Required if we want to return jsx
+import React from "react";
+import { Button, Container, Menu } from "semantic-ui-react";
+
+// React components are really just functions that return jsx
+export default function NavBar() {
+    return (
+        <Menu inverted fixed='top'>
+            <Container>
+                <Menu.Item header>
+                    <img src="/assets/logo.png" alt="logo" style={{marginRight: 10}} />
+                    Reactivities
+                </Menu.Item>
+                <Menu.Item name='Activities'></Menu.Item>
+                <Menu.Item>
+                    <Button positive content='Create Activity' />
+                </Menu.Item>
+            </Container>
+        </Menu>
+    )
+}
+```
+
+Then update `..\client-app\src\app\layout\App.tsx` to no longer have header and use the new NavBar component:
+
+``` jsx
+// Remove
+<Header as='h2' icon='users' content='activities'/>
+
+// Add NavBar with auto imported using statement and return following:
+import NavBar from './NavBar';
+
+return (
+  // Only allowed to return a single element per React component, so using <Fragment> to group the NavBar and Container into one element.
+  // Note: an empty <> element is the shortcut for fragment.
+  <>
+    <NavBar />
+    <Container style={{marginTop: '7em'}}>
+      <List>
+        {activities.map(activity => (
+          <List.Item key={activity.id}>
+            {activity.title}
+          </List.Item>
+        ))}
+      </List>
+    </Container>
+
+  </>
+);
+```
+
+Run the app to confirm the new menu is working via two terminals: api --> `dotnet run` and client-app --> `npm start`.
+
+To get the logo image working, add a new "assets" folder under `..\client-app\public` and add `logo.png` along with the other assets needed soon.
