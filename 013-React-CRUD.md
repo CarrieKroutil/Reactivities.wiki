@@ -26,7 +26,7 @@ Check the imports updated as needed in the "..\client-app\src\index.tsx" by reso
 
 Confirm the app still runs as expected.
 
-# CRUD
+# GET using Type Safety
 
 First, while the api is running, view the API documentation via http://localhost:5000/swagger/index.html.
 
@@ -83,7 +83,7 @@ return (
 
 Tada!! Now there is type safety in our frontend code.
 
-Axios can also inforce type safety if you update the get request as follows:
+Axios can also enforce type safety if you update the get request as follows:
 
 ```ts
 axios.get<Activity[]>
@@ -148,3 +148,86 @@ return (
 Run the app to confirm the new menu is working via two terminals: api --> `dotnet run` and client-app --> `npm start`.
 
 To get the logo image working, add a new "assets" folder under `..\client-app\public` and add `logo.png` along with the other assets needed soon.
+
+## Dashboard
+
+Add folders and file as follows - `..\client-app\src\features\activities\dashboard\ActivityDashboard.tsx` and then paste in content:
+
+```jsx
+import React from "react";
+import { Grid, List } from "semantic-ui-react";
+import { Activity } from "../../../app/models/activity";
+
+interface Props {
+    activities: Activity[];
+  }
+
+// Could pass in props: Props and then everything would need to reference props (E.g. props.activities) first, or using {activities}: Props will destructure the property passed in
+export default function ActivityDashboard({activities}: Props) {
+    return (
+        <Grid>
+            // SemanticUI has a 16 column grid (not 12 like other libs)
+            <Grid.Column width='10'>
+                <List>
+                    {activities.map(activity => (
+                        <List.Item key={activity.id}>
+                            {activity.title}
+                        </List.Item>
+                    ))}
+                </List>
+            </Grid.Column>
+        </Grid>
+    )
+}
+```
+
+Then update `..\client-app\src\app\layout\App.tsx` with just this line inside the Container:
+
+```jsx
+<ActivityDashboard activities={activities} />
+```
+
+To further extract the list component away, create a new file - ActivityList.txs with the following:
+
+```jsx
+import React from "react";
+import { Activity } from "../../../app/models/activity";
+import { Button, Item, Label, Segment } from "semantic-ui-react";
+import { act } from "react-dom/test-utils";
+
+interface Props {
+    activities: Activity[];
+}
+
+export default function ActivityList({activities}: Props) {
+    return(
+        // Segments give padding and background color
+        // https://react.semantic-ui.com/views/item - divided puts in a horizontal line between items
+        <Segment>
+            <Item.Group divided>
+                {activities.map(activity => (
+                    <Item key={activity.id}>
+                        <Item.Content>
+                            <Item.Header as='a'>{activity.title}</Item.Header>
+                            <Item.Meta>{activity.date}</Item.Meta> 
+                            <Item.Description>
+                                <div>{activity.description}</div>
+                                <div>{activity.city}, {activity.venue}</div>
+                            </Item.Description>
+                            <Item.Extra>
+                                <Button floated='right' content='View' color='blue' />
+                                <Label basic content={activity.category} />
+                            </Item.Extra>
+                        </Item.Content>
+                    </Item>
+                ))}
+            </Item.Group>
+
+        </Segment>
+    )
+}
+```
+
+Then update ActivityDashboard to use the new component inside the Grid.Column element: `<ActivityList activities={activities}></ActivityList>`.
+
+### Hook up "View" Button
