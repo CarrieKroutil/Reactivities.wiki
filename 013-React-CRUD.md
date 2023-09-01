@@ -149,7 +149,7 @@ Run the app to confirm the new menu is working via two terminals: api --> `dotne
 
 To get the logo image working, add a new "assets" folder under `..\client-app\public` and add `logo.png` along with the other assets needed soon.
 
-## Dashboard
+# Dashboard
 
 Add folders and file as follows - `..\client-app\src\features\activities\dashboard\ActivityDashboard.tsx` and then paste in content:
 
@@ -230,4 +230,122 @@ export default function ActivityList({activities}: Props) {
 
 Then update ActivityDashboard to use the new component inside the Grid.Column element: `<ActivityList activities={activities}></ActivityList>`.
 
-### Hook up "View" Button
+## Hook up "View" Button
+
+In the App.tsx, add:
+
+```jsx
+  // useState is defined as either an Activity object or unioned "|" to be undefined and set to that as default.
+  const [selectedActivity, setSelectedActivity] = useState<Activity | undefined>(undefined);
+```
+
+Then add functions to handle the selection and cancelation of an activity:
+
+```jsx
+  function handleSelectActivity(id: string) {
+    setSelectedActivity(activities.find(x => x.id === id));
+  }
+
+  function handleCancelSelectActivity(){
+    setSelectedActivity(undefined);
+  }
+```
+
+Still in App.tsx, update the ActivityDashboard component returned to be able to pass along the state and new functions:
+
+```jsx
+return (
+  // Only allowed to return a single element per React component, so using <Fragment> to group the NavBar and Container into one element.
+  // Note: an empty <> element is the shortcut for fragment.
+  <>
+    <NavBar />
+    <Container style={{marginTop: '7em'}}>
+      <ActivityDashboard 
+        activities={activities} 
+        selectedActivity={selectedActivity}
+        selectActivity={handleSelectActivity}
+        cancelSelectActivity={handleCancelSelectActivity}
+      />
+    </Container>
+  </>
+);
+```
+
+Now the ActivityDashboard interface needs to be updated to know how to handle the state.
+
+Fun tip, put curser on the ActivityDashboard component in App.tsx and press F12 to navigate to it's definition.
+
+Update the props and the destructured properties passed in, as well as pass down the selectActivity to the list component (note that will need to be updated next to resolve the error):
+
+```jsx
+import React from "react";
+import { Grid, List } from "semantic-ui-react";
+import { Activity } from "../../../app/models/activity";
+import ActivityList from "./ActivityList";
+import ActivityDetails from "../details/ActivityDetails";
+import ActivityForm from "../form/ActivityForm";
+
+interface Props {
+    activities: Activity[];
+    selectedActivity: Activity | undefined;
+    selectActivity: (id: string) => void;
+    cancelSelectActivity: () => void;
+  }
+
+export default function ActivityDashboard({activities, selectedActivity, 
+    selectActivity, cancelSelectActivity}: Props) {
+
+    return (
+        <Grid>
+            <Grid.Column width='10'>
+                <ActivityList activities={activities} selectActivity={selectActivity}></ActivityList>
+            </Grid.Column>
+            <Grid.Column width='6'>
+                {activities[0] &&
+                <ActivityDetails activity={activities[0]}></ActivityDetails>}
+                <ActivityForm></ActivityForm>
+            </Grid.Column>
+        </Grid>
+    )
+}
+```
+
+Add the selectActivity function to the ListActivity component's interface and props passed into the function:
+
+```jsx
+interface Props {
+    activities: Activity[];
+    selectActivity: (id: string) => void;
+}
+
+export default function ActivityList({activities, selectActivity}: Props) {
+ ...
+```
+
+Add the onClick event to the list component's "View" button via `onClick={() => selectActivity(activity.id)}`. Note, it is important to use the `() =>` aka arrow function to not execute the function when the component first loads, but rather wait until the click action.
+
+Update the ActivityDashboard component to use the selectedActivity:
+
+```jsx
+<Grid.Column width='6'>
+    {selectedActivity &&
+    <ActivityDetails activity={selectedActivity} cancelSelectActivity={cancelSelectActivity}></ActivityDetails>}
+    <ActivityForm></ActivityForm>
+</Grid.Column>
+```
+
+Now the ActivityDetail component needs to be informed of the cancelSelectActivity function and include it in the destructured props passed into the function:
+
+```jsx
+interface Props {
+    activity: Activity;
+    cancelSelectActivity: () => void;
+}
+
+export default function ActivityDetails({activity, cancelSelectActivity}: Props) {
+...
+```
+
+Update the "Cancel" button to have `onClick={cancelSelectActivity}`
+
+Test the changes and now the "View" button should display the related details of selected item.
