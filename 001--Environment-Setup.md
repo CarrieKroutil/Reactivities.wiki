@@ -1,10 +1,6 @@
 # Install Tools 
 
-**IDE:** Download and install IDE of your choosing. Options to consider:
-
-- For React development or all your IDE needs, use VSCode - https://code.visualstudio.com/download.
-
-- For API development, use [Visual Studio 2022](https://visualstudio.microsoft.com/) or Rider https://www.jetbrains.com/rider/ by JetBrains.
+**IDE:** Download and install VSCode - https://code.visualstudio.com/download.
 
 **.NET 7.0:** Download and install .NET - https://dotnet.microsoft.com/en-us/download. 
 
