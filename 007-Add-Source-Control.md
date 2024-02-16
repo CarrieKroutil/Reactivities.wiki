@@ -43,3 +43,7 @@ Commit to repo:
     - Check what is included now: `git status`
 2. Commit changes to the local repository: `git commit -m "message here"`
 3. Push local repo changes to GitHub repo: `git push -u origin main`
+
+# Pull Down Repo
+
+1. git clone (paste url)
