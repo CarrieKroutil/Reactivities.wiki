@@ -44,6 +44,7 @@ Commit to repo:
 2. Commit changes to the local repository: `git commit -m "message here"`
 3. Push local repo changes to GitHub repo: `git push -u origin main`
 
-# Pull Down Repo
+# Alt, Pull Down Repo
 
-1. git clone (paste url)
+1. In terminal, open parent folder you want repo to be created in. E.g. \userName\code
+1. Run `git clone (paste url)`
