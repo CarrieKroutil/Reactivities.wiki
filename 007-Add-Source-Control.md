@@ -48,3 +48,18 @@ Commit to repo:
 
 1. In terminal, open parent folder you want repo to be created in. E.g. \userName\code
 1. Run `git clone (paste url)`
+
+# Git Branches & FAQs
+
+- `git branch` Shows all your origin branches aka cloned branches
+- `git branch newbranch` Creates a new branch
+- `git checkout -b newbranch` Creates a new branch and switches to that branch immediately.
+    - This is the same as `git branch newbranch` followed by `git checkout newbranch`.
+- `git checkout newbranch` Switches to said branch
+- `git pull` Updates origin branch with remote branch
+
+- What is the difference between `git switch` and `git checkout`? 
+    - `git switch` is a command introduced in Git version 2.23 to simplify the process of switching between branches. It separates the concerns of `git checkout` into two distinct commands: `git switch` for changing branches and `git restore` for discarding changes in the working directory.
+    -  Remember to use `git switch` for changing branches and `git checkout` for discarding changes in your working directory.
+
+
