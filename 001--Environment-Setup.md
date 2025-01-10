@@ -2,7 +2,7 @@
 
 **IDE:** Download and install VSCode - https://code.visualstudio.com/download.
 
-**.NET 7.0:** Download and install .NET - https://dotnet.microsoft.com/en-us/download. 
+**.NET 9.0:** Download and install .NET - https://dotnet.microsoft.com/en-us/download. 
 
 **.NET SKD:** Download and install - https://dotnet.microsoft.com/en-us/download/dotnet/sdk-for-vs-code 
 
