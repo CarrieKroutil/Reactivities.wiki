@@ -15,6 +15,7 @@
     - `git config --global user.name "NameHere"`
     - `git config --global user.email "NameHere@gmail.com"`
         - **Note:** Use `global` to set the username and e-mail for **every repository** on your computer. Omit if just want to set it for the current repo.
+    - `git config --global defaultBranch main` to set value away from possible default of master
 
 # Add Code to Local Repo
 
