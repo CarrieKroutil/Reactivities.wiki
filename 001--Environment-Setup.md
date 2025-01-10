@@ -33,6 +33,10 @@ Install these extensions to create a more robust IDE, similar to Visual Studio.
 - C# for Visual Studio Code (powered by OmniSharp) | Publisher: Microsoft
     - https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp
 
+- C# Dev Kit | Publisher: Microsoft
+    - https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit
+    -  NOTE: THIS WILL INSTALL "C# Extensions" LISTED BELOW
+
 - C# Extensions | Publisher: JosKreativ
     - https://marketplace.visualstudio.com/items?itemName=kreativ-software.csharpextensions
     - Add custom settings by right-clicking on installed extension → Extension Settings:
