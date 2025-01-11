@@ -77,7 +77,7 @@ builder.Services.AddDbContext<DataContext>(opt =>
 Above steps are considered code first, now let’s create a migration script to create database from code.
 
 1. In terminal, run `dotnet tool list -g` to see if you have `dotnet-ef` installed globally (-g) and if it is on the current target framework. 
-    - If not installed, go to [dotnet-ef 7.0.5](https://www.nuget.org/packages/dotnet-ef) and grab the .NET CLI script to run: `dotnet tool install --global dotnet-ef --version 7.0.5`.
+    - If not installed, go to [dotnet-ef](https://www.nuget.org/packages/dotnet-ef) and grab the .NET CLI script to run: `dotnet tool install --global dotnet-ef --version 9.0.0`.
         - After it runs, if using zsh,  you can add it to your profile by running the following command:
 ``` zsh
 cat << \EOF >> ~/.zprofile
