@@ -97,7 +97,7 @@ CORS Service to add in any location by other services:
 ``` c
 builder.Services.AddCors(ops => {
     ops.AddPolicy("CorsPolicy", policy => {
-        policy.AllowAnyMethod().AllowAnyHeader().WithOrigins("http://localhost:3000");
+        policy.WithOrigins(["http://localhost:3000"]).AllowAnyHeader().AllowAnyMethod();
     });
 });
 ```
