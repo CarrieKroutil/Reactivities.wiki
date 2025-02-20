@@ -197,4 +197,24 @@ Install the React developer tools in your preferred browser, like Chrome. See ht
 
 Once available, two new tabs will be present - Components and Profiler. Note the color of the icon displays if in dev or production mode.
 
+# Learn More
 
+Check out some videos on YouTube to dig deeper:
+
+- [This is the Only Right Way to Write React clean-code - SOLID](https://www.youtube.com/watch?v=MSq_DCRxOxw)
+- [Design patterns in React](https://www.youtube.com/watch?v=MdvzlDIdQ0o)
+- [Compound Components in React (Design Patterns)](https://www.youtube.com/watch?v=MdvzlDIdQ0o)
+- [Custom Hooks in React (Design Patterns)](https://www.youtube.com/watch?v=I2Bgi0Qcdvc)
+- [Learn React Hooks: useCallback - Simply Explained!](https://www.youtube.com/watch?v=MxIPQZ64x0I)
+- [Modern Data Fetching in React (Complete Guide)](https://www.youtube.com/watch?v=MBlZ8Wzkbi4)
+- [How To Debug React Apps Like A Senior Developer](https://www.youtube.com/watch?v=l8knG0BPr-o)
+- [Error Handling in React (Complete Tutorial)](https://www.youtube.com/watch?v=OQQAv8t3bfc)
+- [All 17 React Best Practices (IMPORTANT!)](https://www.youtube.com/watch?v=5r25Y9Vg2P4)
+- [Most Used Design Patterns in React | Learn React Design Patterns in One Video](https://www.youtube.com/watch?v=KlbIcAYhY4o)
+
+**Testing specific focus:**
+
+- [React Testing for Beginners: Start Here!](https://www.youtube.com/watch?v=8Xwq35cPwYg)
+- [JavaScript Unit Testing Tutorial for Beginners](https://www.youtube.com/watch?v=zuKbR4Q428o)
+- [Mock Service Worker (MSW) with React](https://www.youtube.com/watch?v=pP8FQnv6o7A)
+- [React Testing Library - Mock API Calls - Mock Service Worker (msw)](https://www.youtube.com/watch?v=oMv2eAGWtZU)
