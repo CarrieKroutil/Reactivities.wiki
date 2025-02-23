@@ -34,14 +34,59 @@ Handy shortcuts to remember:
 
 Using terminal and dotnet CLI: 
 
-- For Http use: `dotnet add package RestSharp -v 112.1.0 `
-- To work with Amazon S3 buckets: `dotnet add package AWSSDK.S3 -v 3.7.415.4`
+- For Http use: `dotnet add package RestSharp`
+- To work with Amazon S3 buckets: `dotnet add package AWSSDK.S3`
 
 Using command pallet, add Nuget Gallery 
 
 - [shift + command + p] = opens command pallet. 
     - Then type: “... Nuget...” to add and then have available as tab next to terminal. E.g. 
 ![image](https://github.com/user-attachments/assets/8bec9ff6-20c7-49d8-bf35-d0a66162a793)
+
+# HTTP Client
+
+Using the RestSharp package added in above step. In Console App's program.cs file:
+
+``` csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading.Tasks;
+using RestSharp;
+
+// TODO: Replace with more secure storage
+string ApiKey = "api_key_here";
+
+string BaseUrl = "https://api.some-domain.com";
+
+async Task<List<string>> GetSupportedLanguages()
+{
+    var client = new RestClient(BaseUrl);
+    var request = new RestRequest("/v2/video_translate/target_languages", Method.Get);
+    request.AddHeader("accept", "application/json");
+    request.AddHeader("x-api-key", ApiKey);
+
+    var response = await client.ExecuteAsync(request);
+    if (response != null && response.IsSuccessful)
+    {
+        var json = JsonSerializer.Deserialize<JsonElement>(response.Content);
+        List<string> languages = new List<string>();
+        foreach (var lang in json.GetProperty("data").GetProperty("languages").EnumerateArray())
+        {
+            languages.Add(lang.GetString());
+        }
+        return languages;
+    }
+    else
+    {
+        WriteLog("Failed to fetch supported languages from API.");
+        return new List<string>();
+    }
+}
+```
 
 # Debug Code
 
