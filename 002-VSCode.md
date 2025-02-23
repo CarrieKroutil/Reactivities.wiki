@@ -29,3 +29,98 @@ Handy shortcuts to remember:
 2. Create new console app: `dotnet new console -o MyApp -f net7.0`
 3. Switch to new directory: `cd MyApp`
 4. Run code: `dotnet run` → Displays “Hello, World!”
+
+# Add Nuget Packages
+
+Using terminal and dotnet CLI: 
+
+- For Http use: `dotnet add package RestSharp -v 112.1.0 `
+- To work with Amazon S3 buckets: `dotnet add package AWSSDK.S3 -v 3.7.415.4`
+
+Using command pallet, add Nuget Gallery 
+
+- [shift + command + p] = opens command pallet. 
+    - Then type: “... Nuget...” to add and then have available as tab next to terminal. E.g. 
+![image](https://github.com/user-attachments/assets/8bec9ff6-20c7-49d8-bf35-d0a66162a793)
+
+# Debug Code
+
+Add a Debug Configuration
+
+1. Open the Run and Debug panel (`Cmd + Shift + D`).
+1. Click "create a launch.json file" if you don't have one.
+1. Select .NET (Core).
+1. A `launch.json` file will be created under `.vscode/launch.json`.
+
+Configure `launch.json` - update to ensure it works for your console app:
+
+``` shell
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": ".NET Console App",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/bin/Debug/net9.0/YourAppName.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "stopAtEntry": false
+        }
+    ]
+}
+```
+
+Note: Change YourAppName.dll to match your app's name inside bin/Debug/net6.0/.
+
+Before debugging, build your project: `dotnet build`
+
+Then, press F5 (or click "Run and Debug" in VS Code) to start debugging.
+
+Set Breakpoints
+
+- Open any `.cs` file in VS Code.
+- Click in the left margin next to a line number to set a breakpoint.
+- Start debugging (`F5`).
+- Execution will pause at breakpoints, allowing you to inspect variables.
+
+To set environment variables for debugging:
+
+- Open `launch.json`.
+- Add an `"env"` section:
+
+``` shell
+ "env": 
+        {
+            "API_KEY": "your_api_key_here",
+            "S3_BUCKET_BASE_PATH": "your_s3_bucket_path/",
+            "S3_BUCKET_NAME": "your_s3_bucket_name",
+            "S3_REGION": "your_aws_region"
+        }
+```
+
+# Write to a log file lowkey
+
+``` csharp
+string LogFilePath = Path.Combine(Directory.GetCurrentDirectory(), "process.log");
+
+void WriteLog(string message)
+{
+    string logMessage = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} - {message}\n";
+    File.AppendAllText(LogFilePath, logMessage);
+}
+```
+
+<details>
+    <summary>The 'AppendAllText' method in C# is...</summary>
+<p>... part of the System.IO namespace and is used to append text to a file. If the specified file does not exist, this method creates the file and then writes the specified text to it. If the file already exists, the method opens the file, appends the specified text to the end of the file, and then closes the file.</p>
+
+<p>This method is particularly useful when you need to add new content to an existing file without overwriting the current content. It simplifies the process of opening a file, seeking to the end, writing the new content, and then closing the file, all in a single method call.</p>
+</details>
+
+Since your application writes logs to process.log, you can tail the log file while debugging: `tail -f process.log`
+
+This will display log updates in real-time.
+
