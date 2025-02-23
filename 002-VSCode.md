@@ -169,3 +169,16 @@ Since your application writes logs to process.log, you can tail the log file whi
 
 This will display log updates in real-time.
 
+# Linting
+
+Per here: https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/dotnetv3/README.md#Prerequisites - 
+
+> We rely on [dotnet-format](https://github.com/dotnet/format) to keep this code consistently formatted and styled. To contribute .NET code to this project, please refer to the following installation and usage steps.
+
+Using dotnet-format
+
+> We run dotnet-format using [a custom configuration file](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/dotnetv3/.editorconfig) against any changed file or directory. See the [.NET Github Action workflow](https://github.com/awsdocs/aws-doc-sdk-examples/blob/main/.github/workflows/dotnet-check.yml) for details.
+
+To invoke dotnet-format yourself, first install it with: `dotnet tool install -g dotnet-format`.
+
+Next, run the dotnet-format command in the directory of your solution or project: `dotnet format`.
